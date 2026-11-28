@@ -84,7 +84,4 @@ game.shieldTime = 999;   // escudo casi infinito
 game.meteorTimer = 0;    // lanzar un meteorito ya
 ```
 
-## Créditos
-
-- Diseño de la nave y dirección de arte: _(nombre de tu amigo)_
-- Programación: _(tu nombre)_
+git
