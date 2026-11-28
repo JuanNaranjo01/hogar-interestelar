@@ -1,0 +1,32 @@
+:root {
+  --page-bg: #07061a;
+  --canvas-bg: #0b0a2a;
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--page-bg);
+  overflow: hidden;
+  touch-action: none;          /* no scrolling or zoom while playing on phones */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+canvas {
+  display: block;
+  background: var(--canvas-bg);
+}
+
+noscript {
+  color: #fff;
+  font-family: system-ui, sans-serif;
+}
