@@ -2,7 +2,15 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07061a">
+  <!-- Full screen when added to the iPhone / Android home screen -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hogar Interestelar">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icono.png">
   <title>Hogar Interestelar</title>
   <meta name="description" content="Juego infinito 2D: esquiva asteroides y meteoritos, junta cristales y usa el escudo.">
   <link rel="icon" href="assets/nave.png">
@@ -10,6 +18,10 @@
 </head>
 <body>
   <canvas id="game" aria-label="Hogar Interestelar"></canvas>
+  <div id="rotate" aria-hidden="true">
+    <img src="assets/nave.png" alt="">
+    <p>Gira tu celular para jugar</p>
+  </div>
   <noscript>Este juego necesita JavaScript activado.</noscript>
   <script type="module" src="js/main.js"></script>
 </body>

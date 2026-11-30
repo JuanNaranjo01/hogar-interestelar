@@ -12,8 +12,15 @@ Está hecho con **HTML5 Canvas y JavaScript puro** (módulos ES), sin librerías
 | Escudo (gasta 1 luz) | `Shift`, `E` o `X` | Clic derecho / botón ESCUDO |
 | Pausa | `P` o `Esc` | Botón de pausa |
 | Silenciar | `M` | Botón de sonido |
+| Pantalla completa | `F` | Se activa sola al tocar la pantalla |
 
-Cada 10 cristales se recarga una de las 7 luces de la nave. Los meteoritos se anuncian con un "!" en el borde derecho.
+Cada partida empieza sin escudos. Cada 50 cristales se carga un escudo, hasta un máximo de 5. Los meteoritos se anuncian con un "!" en el borde derecho.
+
+## En el celular
+
+- **Android:** al primer toque el juego pasa a pantalla completa y se pone horizontal.
+- **iPhone:** Safari no permite pantalla completa en páginas web. Para jugar en pantalla completa, toca **Compartir → Agregar a inicio** y abre el juego desde el ícono.
+- Si el celular está vertical, aparece un aviso para girarlo.
 
 ## Correrlo en tu computador
 
@@ -26,21 +33,24 @@ Como el código usa módulos de JavaScript (`type="module"`), **no funciona abri
 
 1. Sube la carpeta completa a un repositorio público. `index.html` debe quedar en la raíz.
 2. En el repositorio ve a **Settings → Pages**. En *Source* elige *Deploy from a branch*, luego la rama `main` y la carpeta `/ (root)`.
-3. Al minuto el juego queda en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
+3. Al minuto el juego queda en `https://github.com/JuanNaranjo01/hogar-interestelar.git`.
 
 Cada vez que hagas `git push`, el link se actualiza solo en uno o dos minutos.
 
 ## Estructura
 
 ```
-index.html              Página: solo el <canvas> y la carga de js/main.js
-css/style.css           Centra el canvas y bloquea el zoom/scroll en celulares
+index.html              Página: el <canvas>, el aviso de girar el celular y la carga de js/main.js
+manifest.webmanifest    Permite instalarlo en el celular y abrirlo en pantalla completa
+css/style.css           Centra el canvas, bloquea el zoom/scroll y muestra el aviso de girar
 assets/nave.png         La nave (diseño original, recortada con fondo transparente)
+assets/icono.png        Ícono para la pantalla de inicio del celular
 js/
   config.js             ★ Todos los números del juego: velocidad, gravedad, dificultad, etc.
   main.js               Arranque: crea todo y corre el ciclo de ~60 cuadros por segundo
   game.js               Reglas y estado: menú, jugar, pausa, choque, puntaje y récord
   input.js              Teclado, mouse y táctil → acciones del juego
+  fullscreen.js         Pantalla completa en celular y con la tecla F
   audio.js              Efectos de sonido generados con Web Audio (sin archivos de audio)
   utils.js              Ayudas de matemáticas y canvas
   art/
@@ -84,4 +94,4 @@ game.shieldTime = 999;   // escudo casi infinito
 game.meteorTimer = 0;    // lanzar un meteorito ya
 ```
 
-git
+

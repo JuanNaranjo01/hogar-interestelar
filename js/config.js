@@ -20,7 +20,7 @@ export const SHIP = {
 
 export const SPEED = {
   START: 380,       // px/s at 0 m
-  PER_METER: 0.24,  // extra px/s for each meter travelled
+  PER_METER: 0.48,  // extra px/s for each meter travelled (double acceleration)
   MAX: 1450,        // top speed
   PX_PER_METER: 40, // how many pixels make one meter on the counter
 };
@@ -49,9 +49,9 @@ export const METEORS = {
 };
 
 export const ENERGY = {
-  START: 3,                   // lights lit at the start
-  MAX: 7,                     // the ship has 7 lights
-  CRYSTALS_PER_LIGHT: 10,     // crystals needed to recharge one light
+  START: 0,                   // every run starts with no shields
+  MAX: 5,                     // maximum shields the player can store
+  CRYSTALS_PER_LIGHT: 50,     // crystals needed to fill one shield
   SHIELD_TIME: 1.6,           // seconds the shield lasts
 };
 

@@ -70,19 +70,3 @@ export function spawnField(game) {
   return len + byDifficulty(FIELDS.GAP_AFTER, d) + rand(0, 160);
 }
 
-/** Small dark asteroids far behind the action, only for depth (no collision). */
-export function updateBackgroundRocks(game, dx, dt) {
-  if (Math.random() < 0.012 + dx / 9000) {
-    game.bgRocks.push({
-      x: W + 120, y: rand(40, FLOOR - 40), r: rand(10, 34),
-      sprite: irand(0, game.sprites.backgroundRocks.length - 1),
-      rot: rand(0, 6.28), spin: rand(-0.6, 0.6), parallax: rand(0.3, 0.55),
-    });
-  }
-  for (let i = game.bgRocks.length - 1; i >= 0; i--) {
-    const b = game.bgRocks[i];
-    b.x -= dx * b.parallax + 6 * dt;
-    b.rot += b.spin * dt;
-    if (b.x < -100) game.bgRocks.splice(i, 1);
-  }
-}

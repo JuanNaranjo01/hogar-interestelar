@@ -1,0 +1,13 @@
+{
+  "name": "Hogar Interestelar",
+  "short_name": "Hogar Interestelar",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#07061a",
+  "theme_color": "#07061a",
+  "icons": [
+    { "src": "assets/icono.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

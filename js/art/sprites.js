@@ -6,7 +6,6 @@ export const ROCK_SPRITE_RADIUS = 108; // outer radius of the rock inside its sp
 
 const PALETTES = {
   rock: { base: '#594b7c', dark: '#261e3e', light: '#a99bd2', line: '#110a22' },
-  background: { base: '#3a3258', dark: '#1d1733', light: '#5d5384', line: '#120c22' },
   meteor: { base: '#8a4a3a', dark: '#40180f', light: '#f0a060', line: '#200b08' },
 };
 
@@ -110,12 +109,10 @@ function loadImage(src) {
 }
 
 export function createSprites() {
-  const rocks = [], backgroundRocks = [];
+  const rocks = [];
   for (let i = 0; i < 10; i++) rocks.push(makeRock(100 + i * 17, PALETTES.rock));
-  for (let i = 0; i < 5; i++) backgroundRocks.push(makeRock(500 + i * 31, PALETTES.background));
   return {
     rocks,
-    backgroundRocks,
     meteor: makeRock(999, PALETTES.meteor),
     crystal: makeCrystal(),
     glow: makeGlow(),

@@ -59,7 +59,6 @@ function drawBackground(ctx, game, art, sprites) {
   ctx.drawImage(art.planet, W + 400 - ((scroll * 0.07 + 1500) % (W + 1400)), -190);
   ctx.drawImage(art.moon, W + 100 - ((scroll * 0.12 + 300) % (W + 300)), 190, 110, 110);
 
-  for (const b of game.bgRocks) drawSprite(ctx, sprites.backgroundRocks[b.sprite], b.x, b.y, b.r * 2 * ROCK_SCALE, b.rot);
 
   ctx.strokeStyle = '#cfc6ff'; ctx.lineWidth = 3;
   for (const l of game.speedLines) {

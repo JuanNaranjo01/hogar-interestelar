@@ -5,6 +5,7 @@ import { createSprites } from './art/sprites.js';
 import { Sound } from './audio.js';
 import { Game } from './game.js';
 import { setupInput } from './input.js';
+import { setupFullscreen } from './fullscreen.js';
 import { drawScene } from './render/scene.js';
 import { drawUI } from './render/hud.js';
 
@@ -20,6 +21,8 @@ function fit() {
   canvas.style.height = `${SCREEN.H * s}px`;
 }
 window.addEventListener('resize', fit);
+window.addEventListener('orientationchange', () => setTimeout(fit, 200));
+setupFullscreen(canvas, fit);
 fit();
 
 const art = createBackgroundArt();

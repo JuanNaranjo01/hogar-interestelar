@@ -2,7 +2,7 @@
 // States: 'menu' → 'play' ⇄ 'pause' → 'dead' → 'play' ...
 import { SCREEN, SHIP, SPEED, DIFFICULTY_FULL_AT, METEORS, ENERGY, STORAGE_KEY } from './config.js';
 import { rand, lerp, clamp, storage } from './utils.js';
-import { spawnField, updateBackgroundRocks } from './world/fields.js';
+import { spawnField } from './world/fields.js';
 import { updateMeteors } from './world/meteors.js';
 import { burst, updateParticles } from './world/particles.js';
 
@@ -17,7 +17,6 @@ export class Game {
     this.thrust = false;     // set by input
     this.time = 0;
     this.scroll = 0;         // total background scroll, used for parallax
-    this.bgRocks = [];
     this.reset();
   }
 
@@ -80,7 +79,6 @@ export class Game {
   updateMenu(dt) {
     const dx = 120 * dt;
     this.scroll += dx;
-    updateBackgroundRocks(this, dx, dt);
     this.ship.y = 430 + Math.sin(this.time * 2) * 30;
     this.ship.rot = Math.sin(this.time * 2) * 0.05;
     this.exhaust(dt, true);
@@ -155,7 +153,6 @@ export class Game {
   }
 
   moveWorld(dx, dt) {
-    updateBackgroundRocks(this, dx, dt);
     for (let i = this.rocks.length - 1; i >= 0; i--) {
       const k = this.rocks[i];
       k.x -= dx;

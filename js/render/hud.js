@@ -41,7 +41,7 @@ function drawHUD(ctx, game, sprites, ui) {
   ctx.drawImage(sprites.crystal, 38, 96, 36, 43);
   text(ctx, String(game.crystalCount), 86, 136, 40, '#ffd23f');
 
-  // The ship's 7 lights = shield energy
+  // Stored shields (one light per shield)
   for (let i = 0; i < ENERGY.MAX; i++) {
     const x = 50 + i * 40, y = 172, lit = i < game.energy;
     ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(x, y, 15, Math.PI, 0); ctx.lineTo(x + 15, y + 5); ctx.lineTo(x - 15, y + 5); ctx.fill();
@@ -51,9 +51,10 @@ function drawHUD(ctx, game, sprites, ui) {
     ctx.fillStyle = '#d8d4e8'; ctx.fillRect(x - 15, y, 30, 5);
   }
   // Progress toward the next light
-  const progress = (game.crystalCount % ENERGY.CRYSTALS_PER_LIGHT) / ENERGY.CRYSTALS_PER_LIGHT;
-  ctx.fillStyle = 'rgba(20,15,46,0.7)'; roundRect(ctx, 34, 190, 278, 10, 5); ctx.fill();
-  if (progress > 0) { ctx.fillStyle = '#4cc3ff'; roundRect(ctx, 34, 190, Math.max(10, 278 * progress), 10, 5); ctx.fill(); }
+  const progress = game.energy >= ENERGY.MAX ? 1 : (game.crystalCount % ENERGY.CRYSTALS_PER_LIGHT) / ENERGY.CRYSTALS_PER_LIGHT;
+  const barW = (ENERGY.MAX - 1) * 40 + 32;
+  ctx.fillStyle = 'rgba(20,15,46,0.7)'; roundRect(ctx, 34, 190, barW, 10, 5); ctx.fill();
+  if (progress > 0) { ctx.fillStyle = '#4cc3ff'; roundRect(ctx, 34, 190, Math.max(10, barW * progress), 10, 5); ctx.fill(); }
 
   drawIconButton(ctx, BUTTONS.pause, game.state === 'pause' ? 'play' : 'pause');
   if (ui.touch && (game.state === 'play' || game.state === 'pause')) drawShieldButton(ctx, game);
@@ -101,8 +102,8 @@ function drawMenu(ctx, game) {
   ctx.globalAlpha = 1;
   panel(ctx, W / 2 - 300, 560, 840, 190);
   text(ctx, 'Mantén presionado para subir, suelta para bajar', cx, 618, 28, '#fff', 'center', 6);
-  text(ctx, `Junta cristales: cada ${ENERGY.CRYSTALS_PER_LIGHT} recargan una luz de energía`, cx, 662, 28, '#bff1ff', 'center', 6);
-  text(ctx, 'SHIFT o botón ESCUDO: gasta una luz y te protege', cx, 706, 28, '#fff', 'center', 6);
+  text(ctx, `Junta ${ENERGY.CRYSTALS_PER_LIGHT} cristales para cargar un escudo (máximo ${ENERGY.MAX})`, cx, 662, 28, '#bff1ff', 'center', 6);
+  text(ctx, 'SHIFT o botón ESCUDO: usa un escudo y te protege', cx, 706, 28, '#fff', 'center', 6);
   if (game.best > 0) text(ctx, 'Récord: ' + game.best + 'M', cx, 790, 32, '#ffd23f', 'center', 7);
 }
 
